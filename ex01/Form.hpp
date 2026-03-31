@@ -6,7 +6,7 @@
 /*   By: lfiorell <lfiorell@student.42nice.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/27 15:10:33 by lfiorell          #+#    #+#             */
-/*   Updated: 2026/03/30 15:07:59 by lfiorell         ###   ########.fr       */
+/*   Updated: 2026/03/31 12:17:07 by lfiorell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,56 +19,25 @@
 
 class Form {
  public:
-  Form()
-      : name("Default Form"),
-        isSigned(false),
-        gradeToSign(1),
-        gradeToExecute(1) {}
-  Form(const std::string& name, int gradeToSign, int gradeToExecute)
-      : name(name),
-        isSigned(false),
-        gradeToSign(gradeToSign),
-        gradeToExecute(gradeToExecute) {
-    if (gradeToSign < Bureaucrat::maxGrade ||
-        gradeToExecute < Bureaucrat::maxGrade) {
-      throw GradeTooLowException();
-    } else if (gradeToSign > Bureaucrat::minGrade ||
-               gradeToExecute > Bureaucrat::minGrade) {
-      throw GradeTooLowException();
-    }
-  }
-  ~Form() {}
+  Form();
+  Form(const std::string& name, int gradeToSign, int gradeToExecute);
+  ~Form();
 
-  Form(const Form& other)
-      : name(other.name),
-        isSigned(other.isSigned),
-        gradeToSign(other.gradeToSign),
-        gradeToExecute(other.gradeToExecute) {}
-  Form& operator=(const Form& other) {
-    if (this != &other) {
-      isSigned = other.isSigned;
-    }
-    return *this;
-  }
+  Form(const Form& other);
+  Form& operator=(const Form& other);
 
   class GradeTooLowException : public std::exception {
    public:
-    const char* what() const throw() { return "Grade is too low"; }
+    const char* what() const throw();
   };
 
-  bool beSigned(const Bureaucrat& bureaucrat) {
-    if (bureaucrat.getGrade() > gradeToSign) {
-      throw GradeTooLowException();
-    }
-    isSigned = true;
-    return isSigned;
-  }
+  bool beSigned(const Bureaucrat& bureaucrat);
 
   // Accessors
-  const std::string& getName() const { return name; }
-  bool getIsSigned() const { return isSigned; }
-  int getGradeToSign() const { return gradeToSign; }
-  int getGradeToExecute() const { return gradeToExecute; }
+  const std::string& getName() const;
+  bool getIsSigned() const;
+  int getGradeToSign() const;
+  int getGradeToExecute() const;
 
  private:
   const std::string name;

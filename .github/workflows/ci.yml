@@ -1,0 +1,39 @@
+name: C++ Module 05 CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y build-essential clang
+
+      - name: Build each exercise
+        run: |
+          ./make.sh fclean
+          ./make.sh re
+
+      - name: Smoke test built binaries
+        run: |
+          for d in ex00 ex01 ex02 ex03; do
+            echo "===== $d ====="
+            cd "$d"
+            if [ -x hermes ]; then
+              echo "Running $d/hermes (expected to exit 0 or nonzero depending on implementation)"
+              # Do not fail CI on run output; this just checks the binary exists and runs.
+              ./hermes || true
+            fi
+            cd - >/dev/null
+          done

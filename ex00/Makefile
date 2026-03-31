@@ -47,6 +47,7 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp  $(_LIB_FT)
 
 clean:
 	@rm -rf $(OBJ_DIR)
+	@rm -f vgcore.*
 
 fclean: clean
 	@rm -f $(NAME) $(NTEST)
